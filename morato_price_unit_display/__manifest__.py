@@ -1,29 +1,26 @@
 {
-    "name": "Morato - Precio unitario con 2 decimales en pantalla",
-    "summary": "Muestra el precio unitario con 2 decimales en pedidos y facturas sin redondear el valor guardado",
+    "name": "Morato - Precio unitario redondeado a 2 decimales (como antes de nov-2026)",
+    "summary": "Restaura el redondeo de price_unit a la precisión 'Product Price' en pedidos de venta y facturas",
     "description": """
 A partir del core de Odoo 18.0 de noviembre de 2026 el campo ``price_unit`` de las líneas de
 pedido de venta y de factura pasó de ``digits='Product Price'`` (redondea a 2 decimales al guardar)
-a ``min_display_digits='Product Price'`` (guarda el valor completo y la pantalla muestra todos los
-decimales que tenga, hasta 6).
+a ``min_display_digits='Product Price'`` (guarda el valor completo y la pantalla muestra hasta 6 decimales).
 
-En Morato el precio unitario sale del precio de la caja entre las unidades (p. ej. 15,19 / 15 =
-1,0127272727), así que ahora se veían precios como 1,012727.
+En Morato el precio unitario de los clientes con Recargo de Equivalencia sale de remapear el
+IVA incluido (p. ej. 1,00 * 1,114 / 1,10 = 1,0127272727). Antes se guardaba 1,01 y el total de
+15 unidades era 15,15; con el core nuevo se guardaba el valor exacto y el total pasaba a 15,19.
 
-Este módulo NO cambia lo que se guarda (los totales siguen siendo exactos): solo fuerza a 2 decimales
-la visualización del precio unitario en las vistas de líneas (lista, formulario y tarjeta móvil)
-de pedidos de venta y facturas.
+Este módulo restaura el comportamiento anterior: ``price_unit`` vuelve a redondearse a la
+precisión 'Product Price' al guardar (y a mostrarse con esa precisión), en sale.order.line y
+account.move.line. Los pedidos y facturas ya guardados no se modifican.
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.2.0.0",
     "category": "Sales",
     "author": "Xtendoo",
     "website": "https://www.xtendoo.es",
     "license": "LGPL-3",
     "depends": ["sale", "account"],
-    "data": [
-        "views/sale_order_views.xml",
-        "views/account_move_views.xml",
-    ],
+    "data": [],
     "installable": True,
     "application": False,
     "auto_install": False,

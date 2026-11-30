@@ -1,1 +1,1 @@
-# Módulo solo de vistas: sin código Python.
+from . import models

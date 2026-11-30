@@ -1,10 +1,12 @@
-# morato_price_unit_display
+# morato_price_unit_display (v2: redondeo de price_unit)
 
-Muestra el **precio unitario con 2 decimales** en las líneas de pedido de venta y de factura
-(lista, formulario y tarjeta móvil) **sin redondear lo guardado**.
+Restaura el **redondeo de `price_unit` a 'Product Price' (2 decimales)** al guardar, en líneas de
+pedido de venta y de factura, como antes de la actualización del core de nov-2026.
 
-Causa: el core de Odoo 18.0 (merge de nov-2026) cambió `price_unit` de `digits='Product Price'` a
-`min_display_digits='Product Price'`; los precios que salen de dividir el precio de la caja entre las
-unidades (p. ej. 15,19 / 15) ya no se redondean y se ven con hasta 6 decimales.
+Causa: el core de Odoo 18.0 cambió `price_unit` de `digits='Product Price'` a
+`min_display_digits='Product Price'`. En Morato los clientes con Recargo de Equivalencia tienen un
+precio con IVA incluido remapeado (1,00 -> 1,0127272727); antes se guardaba 1,01 (15 uds = 15,15) y
+con el core nuevo se guardaba exacto (15 uds = 15,19).
 
-Opción elegida (A): conservar el valor exacto (los totales no cambian) y solo limitar la visualización.
+Los pedidos/facturas ya guardados con más decimales no se modifican.
+(La versión 1 del módulo solo ajustaba la visualización; el nombre se mantiene para no desinstalar.)
